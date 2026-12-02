@@ -1,3 +1,4 @@
+import { cssVar, cssAlpha } from '../../themeColors';
 import React, { useRef, useEffect } from 'react';
 
 export interface LiveVisualizerProps {
@@ -39,9 +40,6 @@ export const LiveVisualizer: React.FC<LiveVisualizerProps> = ({
     const bufferLength = analyser.frequencyBinCount;
     const dataArray = new Uint8Array(bufferLength);
 
-    const freqGradient = ctx.createLinearGradient(0, height, 0, 0);
-    freqGradient.addColorStop(0, '#0284c7');
-    freqGradient.addColorStop(1, '#00f0ff');
 
     const drawFrame = (timestamp: number) => {
       lastDraw = timestamp;
@@ -49,17 +47,17 @@ export const LiveVisualizer: React.FC<LiveVisualizerProps> = ({
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, width, height);
 
-      ctx.fillStyle = '#080a0f';
+      ctx.fillStyle = cssVar('--waveform-bg');
       ctx.fillRect(0, 0, width, height);
 
-      ctx.fillStyle = '#1e293b';
+      ctx.fillStyle = cssVar('--border');
       ctx.fillRect(0, height / 2, width, 1);
 
       if (mode === 'oscilloscope') {
         analyser.getByteTimeDomainData(dataArray);
 
         ctx.lineWidth = 2;
-        ctx.strokeStyle = '#00f0ff';
+        ctx.strokeStyle = cssVar('--accent');
         ctx.beginPath();
 
         const sliceWidth = width / bufferLength;
@@ -83,7 +81,10 @@ export const LiveVisualizer: React.FC<LiveVisualizerProps> = ({
       } else {
         analyser.getByteFrequencyData(dataArray);
 
-        ctx.fillStyle = freqGradient;
+        const fg = ctx.createLinearGradient(0, height, 0, 0);
+        fg.addColorStop(0, cssAlpha('--accent', 0.4));
+        fg.addColorStop(1, cssVar('--accent'));
+        ctx.fillStyle = fg;
         const barWidth = (width / bufferLength) * 2.5;
         let x = 0;
 

@@ -39,7 +39,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           <div key={t.id} className={`toast-item ${t.type}`}>
             {t.type === 'success' && <CheckCircle2 size={16} color="var(--accent-emerald)" />}
             {t.type === 'error' && <AlertCircle size={16} color="var(--accent-rose)" />}
-            {t.type === 'warning' && <AlertTriangle size={16} color="var(--accent-amber, #f59e0b)" />}
+            {t.type === 'warning' && <AlertTriangle size={16} color="var(--accent)" />}
             {t.type === 'info' && <Info size={16} color="var(--accent-cyan)" />}
             <span style={{ flex: 1 }}>{t.text}</span>
             <button className="btn-ghost" onClick={() => removeToast(t.id)} style={{ padding: 2 }}>

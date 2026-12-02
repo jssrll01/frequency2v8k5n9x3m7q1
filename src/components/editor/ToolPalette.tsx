@@ -153,10 +153,10 @@ export const ToolPalette: React.FC<ToolPaletteProps> = React.memo(({
                 width: 280,
                 maxHeight: 320,
                 overflowY: 'auto',
-                backgroundColor: 'var(--bg-card, #18181b)',
-                border: '1px solid var(--border-subtle, #27272a)',
+                backgroundColor: 'var(--surface)',
+                border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-md, 8px)',
-                boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4)',
+                boxShadow: 'var(--shadow)',
                 padding: '6px 0',
                 display: 'flex',
                 flexDirection: 'column'
@@ -200,7 +200,7 @@ export const ToolPalette: React.FC<ToolPaletteProps> = React.memo(({
                       padding: '6px 12px',
                       background: item.isCurrent ? 'var(--accent-primary-subtle, rgba(2, 132, 199, 0.15))' : 'transparent',
                       border: 'none',
-                      color: item.isCurrent ? 'var(--accent-cyan, #38bdf8)' : 'var(--text-main)',
+                      color: item.isCurrent ? 'var(--accent)' : 'var(--text-main)',
                       fontWeight: item.isCurrent ? 600 : 400,
                       fontSize: 'var(--font-sm)',
                       cursor: item.isCurrent ? 'default' : 'pointer',
@@ -224,7 +224,7 @@ export const ToolPalette: React.FC<ToolPaletteProps> = React.memo(({
                       </span>
                     </div>
                     {item.isCurrent && (
-                      <Check size={13} style={{ color: 'var(--accent-cyan, #38bdf8)', flexShrink: 0, marginLeft: 6 }} />
+                      <Check size={13} style={{ color: 'var(--accent)', flexShrink: 0, marginLeft: 6 }} />
                     )}
                   </button>
                 ))}
@@ -388,9 +388,9 @@ export const ToolPalette: React.FC<ToolPaletteProps> = React.memo(({
           disabled={!hasBuffer}
           title="Open Voice Changer Studio (Lo-Fi, Spatial Environments & Character Voice Effects)"
           style={{
-            background: 'linear-gradient(135deg, #0284c7, #8b5cf6)',
-            borderColor: 'rgba(139, 92, 246, 0.4)',
-            color: '#ffffff'
+            background: 'var(--accent)',
+            borderColor: 'var(--accent)',
+            color: 'var(--accent-contrast)'
           }}
         >
           <Sparkles size={14} /> Voice Changer
@@ -403,9 +403,9 @@ export const ToolPalette: React.FC<ToolPaletteProps> = React.memo(({
           disabled={!hasBuffer}
           title="On-Device Vocal & Stem Separation (Vocals Only or Background Music Only via iPad GPU)"
           style={{
-            background: 'linear-gradient(135deg, rgba(13, 148, 136, 0.25), rgba(2, 132, 199, 0.25))',
-            borderColor: 'rgba(20, 184, 166, 0.45)',
-            color: '#2dd4bf'
+            background: 'transparent',
+            borderColor: 'var(--border)',
+            color: 'var(--accent)'
           }}
         >
           <Mic size={14} /> Vocal Separation

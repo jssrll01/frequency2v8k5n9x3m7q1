@@ -1,3 +1,4 @@
+import { cssVar, cssAlpha } from '../../themeColors';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Sparkles,
@@ -161,9 +162,9 @@ export const VoiceChangerModal: React.FC<VoiceChangerModalProps> = ({
     const bufferLength = analyser.frequencyBinCount;
     const dataArray = new Uint8Array(bufferLength);
     const grad = ctx.createLinearGradient(0, canvas.height, 0, 0);
-    grad.addColorStop(0, '#0284c7');
-    grad.addColorStop(0.6, '#00f0ff');
-    grad.addColorStop(1, '#10b981');
+    grad.addColorStop(0, cssAlpha('--accent', 0.4));
+    grad.addColorStop(0.6, cssVar('--accent'));
+    grad.addColorStop(1, cssVar('--success'));
     let lastDraw = 0;
     const minDrawInterval = 1000 / 24;
 

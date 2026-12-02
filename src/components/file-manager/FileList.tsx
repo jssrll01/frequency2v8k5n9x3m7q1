@@ -237,7 +237,7 @@ export const FileList: React.FC<FileListProps> = ({
                   title={isPreviewing ? 'Pause Preview' : 'Play Preview'}
                   style={{
                     backgroundColor: isPreviewing ? 'var(--accent-cyan)' : 'var(--bg-input)',
-                    color: isPreviewing ? '#040810' : 'var(--text-primary)'
+                    color: isPreviewing ? 'var(--accent-contrast)' : 'var(--text-primary)'
                   }}
                 >
                   {isPreviewing ? <Pause size={13} /> : <Play size={13} />}
@@ -280,7 +280,7 @@ export const FileList: React.FC<FileListProps> = ({
                         backgroundColor: isPlayed
                           ? 'var(--accent-cyan)'
                           : isPreviewing
-                            ? 'rgba(0, 240, 255, 0.25)'
+                            ? 'color-mix(in srgb, var(--accent) 25%, transparent)'
                             : 'var(--accent-cyan)',
                         opacity: isCurrentEditor || isPreviewing ? (isPlayed ? 1 : 0.5) : 0.65,
                         transition: isPreviewing ? 'none' : 'opacity 0.2s ease'

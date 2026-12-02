@@ -35,8 +35,8 @@ export const StorageMeter: React.FC<StorageMeterProps> = ({
           style={{
             width: `${percent}%`,
             background: isHigh
-              ? 'linear-gradient(90deg, #f59e0b, #f43f5e)'
-              : 'linear-gradient(90deg, #38bdf8, #00f0ff)'
+              ? 'var(--danger)'
+              : 'var(--accent)'
           }}
         />
       </div>
