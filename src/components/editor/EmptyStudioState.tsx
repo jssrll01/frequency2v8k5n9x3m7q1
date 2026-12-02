@@ -92,10 +92,10 @@ export const EmptyStudioState: React.FC<EmptyStudioStateProps> = ({
 
         <div className="empty-card-headings">
           <h2 className="empty-card-title">
-            {isDragOver ? 'Drop Audio File to Load' : 'Load Audio to Start Editing'}
+            {isDragOver ? 'Drop Audio File to Load' : 'Drop Your Asset To Start Editing'}
           </h2>
           <p className="empty-card-desc">
-            Drag and drop your audio files here, or click to browse from your device
+            Drag &amp; drop your audio files here
           </p>
         </div>
 

@@ -41,7 +41,6 @@ import {
   generateWaveformPeaks,
   exportAllToZip,
   importFromZip,
-  createDemoAudioFile
 } from './db/storageUtils';
 
 import { audioEngine } from './audio/AudioEngine';
@@ -278,12 +277,7 @@ export function AudioStudioApp() {
     const loadedFolders = await db.folders.toArray();
     setFolders(loadedFolders);
 
-    let loadedFiles = await getAllAudioFiles();
-    if (loadedFiles.length === 0) {
-
-      const demo = await createDemoAudioFile();
-      loadedFiles = [demo];
-    }
+    const loadedFiles = await getAllAudioFiles();
     setFiles(loadedFiles);
     await refreshStorage();
   }, [refreshStorage]);

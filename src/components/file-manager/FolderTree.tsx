@@ -46,7 +46,7 @@ export const FolderTree: React.FC<FolderTreeProps> = ({
   return (
     <div className="folder-list-container">
       <div className="folder-section-title">
-        <span>Folders & Collections</span>
+        <span>Folders</span>
         <button
           className="btn btn-ghost btn-icon-sm"
           onClick={() => setIsCreating(!isCreating)}

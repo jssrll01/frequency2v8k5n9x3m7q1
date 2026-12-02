@@ -107,7 +107,7 @@ export const FileManager: React.FC<FileManagerProps> = React.memo(({
       <div className="fm-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
           <Folder size={16} color="var(--accent-cyan)" />
-          <span>Library & Files</span>
+          <span>Frequency Studio Asset</span>
         </div>
         {onCloseSidebar && (
           <button

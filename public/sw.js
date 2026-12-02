@@ -1,4 +1,4 @@
-const CACHE_NAME = 'frequency-studio-v3';
+const CACHE_NAME = 'frequency-studio-v11';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

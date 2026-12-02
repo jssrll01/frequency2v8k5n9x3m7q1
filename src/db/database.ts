@@ -20,32 +20,7 @@ export const db = new FrequencyDatabase();
 export async function initDatabase(): Promise<void> {
   const folderCount = await db.folders.count();
   if (folderCount === 0) {
-    const defaultFolders: FolderItem[] = [
-      {
-        id: 'recordings',
-        name: 'Recordings',
-        parentId: null,
-        color: '#f59e0b',
-        createdAt: Date.now(),
-        updatedAt: Date.now(),
-      },
-      {
-        id: 'edits',
-        name: 'Studio Edits',
-        parentId: null,
-        color: '#00f0ff',
-        createdAt: Date.now(),
-        updatedAt: Date.now(),
-      },
-      {
-        id: 'samples',
-        name: 'Audio Samples',
-        parentId: null,
-        color: '#10b981',
-        createdAt: Date.now(),
-        updatedAt: Date.now(),
-      },
-    ];
+    const defaultFolders: FolderItem[] = [];
     await db.folders.bulkAdd(defaultFolders);
   }
 }

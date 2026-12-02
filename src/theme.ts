@@ -1,6 +1,6 @@
 const KEY = 'frequency-theme';
 export type Theme = 'dark' | 'light';
-const COLORS: Record<Theme, string> = { dark: '#1a1b1e', light: '#f7f5f0' };
+const COLORS: Record<Theme, string> = { dark: '#0a0c13', light: '#f3f5fb' };
 
 export function getTheme(): Theme {
   return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
