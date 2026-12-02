@@ -4,10 +4,6 @@ import {
   Mic,
   Radio,
   FolderOpen,
-  Sparkles,
-  Music,
-  ArrowRight,
-  Plus
 } from 'lucide-react';
 import type { AudioFileItem } from '../../types/storage';
 import { SUPPORTED_UPLOAD_ACCEPT, SUPPORTED_FORMATS_SUMMARY } from '../../audio/audioFormats';
@@ -23,11 +19,9 @@ export interface EmptyStudioStateProps {
 
 export const EmptyStudioState: React.FC<EmptyStudioStateProps> = ({
   onImportFiles,
-  onLoadFileToEditor,
   onOpenRecord,
   onOpenGenerator,
   onOpenLibrary,
-  libraryFiles = []
 }) => {
   const [isDragOver, setIsDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -60,12 +54,6 @@ export const EmptyStudioState: React.FC<EmptyStudioStateProps> = ({
     }
   };
 
-  const formatDuration = (sec: number): string => {
-    if (!sec || isNaN(sec)) return '0:00';
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${m}:${s < 10 ? '0' : ''}${s}`;
-  };
 
   const popularFormats = ['WAV', 'MP3', 'FLAC', 'AAC', 'M4A', 'OGG', 'WEBM', 'ZIP'];
 
@@ -187,50 +175,6 @@ export const EmptyStudioState: React.FC<EmptyStudioStateProps> = ({
         )}
       </div>
 
-      {libraryFiles && libraryFiles.length > 0 && (
-        <div className="empty-library-quick-section">
-          <div className="empty-library-header">
-            <span className="empty-library-title">
-              <Sparkles size={13} color="var(--accent-cyan)" />
-            </span>
-          </div>
-
-          <div className="empty-library-chips">
-            {libraryFiles.slice(0, 4).map((file) => {
-              const isDemo = file.name.toLowerCase().includes('demo') || (file.tags && file.tags.includes('synth-demo'));
-              return (
-                <button
-                  key={file.id}
-                  type="button"
-                  className={`empty-track-chip ${isDemo ? 'demo-chip' : ''}`}
-                  onClick={() => onLoadFileToEditor(file)}
-                  title={`Click to load "${file.name}" into editor`}
-                >
-                  <div className="chip-icon-box">
-                    <Music size={13} color={isDemo ? 'var(--accent-cyan)' : 'var(--text-secondary)'} />
-                  </div>
-                  <span className="chip-name">{file.name}</span>
-                  <span className="chip-meta">{formatDuration(file.duration)}</span>
-                  <span className="chip-tag">{file.format.toUpperCase()}</span>
-                  <ArrowRight size={12} className="chip-arrow" />
-                </button>
-              );
-            })}
-
-            {libraryFiles.length > 4 && onOpenLibrary && (
-              <button
-                type="button"
-                className="empty-track-chip-more"
-                onClick={onOpenLibrary}
-                title="View all tracks in library"
-              >
-                <Plus size={12} />
-                <span>{libraryFiles.length - 4} more in library</span>
-              </button>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 };

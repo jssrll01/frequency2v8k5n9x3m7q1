@@ -54,7 +54,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: 'var(--text-secondary)' }}>
               <span style={{ width: 22, height: 22, borderRadius: '50%', background: 'var(--bg-input)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>3</span>
-              <span>Tap <strong style={{ color: '#fff' }}>Add</strong> in the top-right corner. Enjoy the standalone studio!</span>
+              <span>Tap <strong style={{ color: 'var(--text)' }}>Add</strong> in the top-right corner. Enjoy the standalone studio!</span>
             </div>
           </div>
         ) : (

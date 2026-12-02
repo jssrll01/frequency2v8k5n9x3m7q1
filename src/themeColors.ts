@@ -14,3 +14,7 @@ export function useThemeTick(): number {
   }, []);
   return n;
 }
+
+export function cssAlpha(name: string, alpha: number): string {
+  return 'color-mix(in srgb, ' + cssVar(name, '#888888') + ' ' + Math.round(alpha * 100) + '%, transparent)';
+}

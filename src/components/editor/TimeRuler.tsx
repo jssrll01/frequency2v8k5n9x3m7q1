@@ -1,3 +1,4 @@
+import { cssVar, cssAlpha, useThemeTick } from '../../themeColors';
 import React, { useEffect, useRef, useState } from 'react';
 import type { AudioSelection } from '../../types/audio';
 
@@ -28,6 +29,7 @@ export const TimeRuler: React.FC<TimeRulerProps> = React.memo(({
   const [isDragging, setIsDragging] = useState(false);
   const dragStartRef = useRef<{ x: number; time: number; anchorTime: number }>({ x: 0, time: 0, anchorTime: 0 });
 
+  const themeTick = useThemeTick();
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || width <= 0) return;
@@ -48,22 +50,22 @@ export const TimeRuler: React.FC<TimeRulerProps> = React.memo(({
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, width, height);
 
-    ctx.fillStyle = '#0b0f17';
+    ctx.fillStyle = cssVar('--waveform-bg');
     ctx.fillRect(0, 0, width, height);
 
     if (selection && selection.end > selection.start) {
       const selStartX = selection.start * zoom - scrollLeft;
       const selEndX = selection.end * zoom - scrollLeft;
       const selWidth = selEndX - selStartX;
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+      ctx.fillStyle = cssAlpha('--accent', 0.25);
       ctx.fillRect(selStartX, 0, selWidth, height);
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = cssVar('--accent');
       ctx.fillRect(selStartX - 1, height - 3, selWidth + 2, 3);
     }
 
     const playheadX = currentTime * zoom - scrollLeft;
     if (playheadX >= -2 && playheadX <= width + 2) {
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = cssVar('--text');
       ctx.beginPath();
       ctx.moveTo(playheadX - 4, 0);
       ctx.lineTo(playheadX + 4, 0);
@@ -72,7 +74,7 @@ export const TimeRuler: React.FC<TimeRulerProps> = React.memo(({
       ctx.fill();
     }
 
-    ctx.fillStyle = '#1e293b';
+    ctx.fillStyle = cssVar('--border');
     ctx.fillRect(0, height - 1, width, 1);
 
     const targetPx = 80;
@@ -98,7 +100,7 @@ export const TimeRuler: React.FC<TimeRulerProps> = React.memo(({
     const firstTick = Math.floor(startTime / subInterval) * subInterval;
     const labels: Array<{ text: string; x: number }> = [];
 
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = cssVar('--text-muted');
     ctx.beginPath();
     for (let t = firstTick; t <= endTime + subInterval; t += subInterval) {
       const x = Math.round(t * zoom - scrollLeft);
@@ -130,13 +132,13 @@ export const TimeRuler: React.FC<TimeRulerProps> = React.memo(({
     }
     ctx.fill();
 
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = cssVar('--text-muted');
     for (let i = 0; i < labels.length; i++) {
       ctx.fillText(labels[i].text, labels[i].x, height / 2 - 2);
     }
 
     ctx.restore();
-  }, [duration, zoom, scrollLeft, width, height, selection, currentTime]);
+  }, [duration, zoom, scrollLeft, width, height, selection, currentTime, themeTick]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
     if (duration <= 0) return;

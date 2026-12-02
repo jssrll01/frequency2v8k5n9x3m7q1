@@ -123,7 +123,7 @@ export function AudioStudioApp() {
 
   const [fontScale, setFontScale] = useState<number>(() => {
     try {
-      const saved = localStorage.getItem('frequency_ui_font_scale');
+      const saved = (localStorage.getItem('frequency_ui_font_scale') ?? localStorage.getItem('audiocraft_ui_font_scale'));
       if (saved) {
         const parsed = parseFloat(saved);
         if (!isNaN(parsed) && parsed >= 0.75 && parsed <= 1.55) {

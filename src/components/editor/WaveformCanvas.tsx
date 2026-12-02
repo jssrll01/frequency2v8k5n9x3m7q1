@@ -1,3 +1,4 @@
+import { cssVar, cssAlpha, useThemeTick } from '../../themeColors';
 import React, { useRef, useEffect, useState } from 'react';
 import { Hand, MousePointer } from 'lucide-react';
 import type { AudioSelection } from '../../types/audio';
@@ -61,6 +62,7 @@ export const WaveformCanvas: React.FC<WaveformCanvasProps> = React.memo(({
   useEffect(() => {
     setMode(interactionMode);
   }, [interactionMode]);
+  const themeTick = useThemeTick();
 
   const handleModeChange = (newMode: 'select' | 'pan') => {
     setMode(newMode);
@@ -127,24 +129,24 @@ export const WaveformCanvas: React.FC<WaveformCanvasProps> = React.memo(({
       const topY = c * channelHeight;
       const midY = topY + channelHeight / 2;
 
-      ctx.fillStyle = '#0b0f17';
+      ctx.fillStyle = cssVar('--waveform-bg');
       ctx.fillRect(0, topY, width, channelHeight);
 
-      ctx.fillStyle = '#1e293b';
+      ctx.fillStyle = cssVar('--border');
       ctx.fillRect(0, midY, width, 1);
 
       if (c > 0) {
-        ctx.fillStyle = '#26334d';
+        ctx.fillStyle = cssVar('--border');
         ctx.fillRect(0, topY, width, 1);
       }
 
       ctx.font = '10px "JetBrains Mono", monospace';
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = cssVar('--text-muted');
       ctx.fillText(channels === 1 ? 'MONO' : c === 0 ? 'LEFT' : 'RIGHT', 8, topY + 14);
 
       if (samplesPerPixel <= 1) {
 
-        ctx.strokeStyle = '#38bdf8';
+        ctx.strokeStyle = cssVar('--accent');
         ctx.lineWidth = 1.5;
         ctx.beginPath();
 
@@ -164,7 +166,7 @@ export const WaveformCanvas: React.FC<WaveformCanvasProps> = React.memo(({
         }
         ctx.stroke();
 
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = cssVar('--text');
         ctx.beginPath();
         for (let s = startSample; s < endSample; s++) {
           const sampleTime = s / sampleRate;
@@ -175,7 +177,7 @@ export const WaveformCanvas: React.FC<WaveformCanvasProps> = React.memo(({
         ctx.fill();
       } else {
 
-        ctx.fillStyle = '#38bdf8';
+        ctx.fillStyle = cssVar('--accent');
         ctx.beginPath();
 
         const step = 2;
@@ -217,7 +219,7 @@ export const WaveformCanvas: React.FC<WaveformCanvasProps> = React.memo(({
     }
 
     ctx.restore();
-  }, [buffer, bufferEpoch, zoom, scrollLeft, width, height, duration]);
+  }, [buffer, bufferEpoch, zoom, scrollLeft, width, height, duration, themeTick]);
 
   useEffect(() => {
     const canvas = overlayCanvasRef.current;
@@ -246,30 +248,30 @@ export const WaveformCanvas: React.FC<WaveformCanvasProps> = React.memo(({
 
       if (mode === 'select') {
 
-        ctx.fillStyle = 'rgba(139, 92, 246, 0.22)';
+        ctx.fillStyle = cssAlpha('--accent', 0.22);
         ctx.fillRect(selStartX, 0, selWidth, height);
 
-        ctx.fillStyle = '#a855f7';
+        ctx.fillStyle = cssVar('--accent');
         ctx.fillRect(selStartX - 1, 0, 2, height);
 
         ctx.beginPath();
         ctx.arc(selStartX, 14, 6, 0, Math.PI * 2);
         ctx.arc(selStartX, height - 14, 6, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = cssVar('--text');
         ctx.beginPath();
         ctx.arc(selStartX, 14, 2.5, 0, Math.PI * 2);
         ctx.arc(selStartX, height - 14, 2.5, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = '#a855f7';
+        ctx.fillStyle = cssVar('--accent');
         ctx.fillRect(selEndX - 1, 0, 2, height);
 
         ctx.beginPath();
         ctx.arc(selEndX, 14, 6, 0, Math.PI * 2);
         ctx.arc(selEndX, height - 14, 6, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = cssVar('--text');
         ctx.beginPath();
         ctx.arc(selEndX, 14, 2.5, 0, Math.PI * 2);
         ctx.arc(selEndX, height - 14, 2.5, 0, Math.PI * 2);
@@ -284,17 +286,17 @@ export const WaveformCanvas: React.FC<WaveformCanvasProps> = React.memo(({
           const textMetrics = ctx.measureText(durText);
           const badgeW = textMetrics.width + 12;
           const badgeX = selStartX + selWidth / 2 - badgeW / 2;
-          ctx.fillStyle = 'rgba(11, 15, 23, 0.85)';
+          ctx.fillStyle = cssAlpha('--bg', 0.85);
           ctx.fillRect(badgeX, 4, badgeW, 14);
-          ctx.fillStyle = '#e9d5ff';
+          ctx.fillStyle = cssVar('--text');
           ctx.fillText(durText, selStartX + selWidth / 2, 5);
         }
       } else {
 
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
+        ctx.fillStyle = cssAlpha('--accent', 0.12);
         ctx.fillRect(selStartX, 0, selWidth, height);
 
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.5)';
+        ctx.fillStyle = cssAlpha('--accent', 0.5);
         ctx.fillRect(selStartX - 1, 0, 1, height);
         ctx.fillRect(selEndX, 0, 1, height);
       }
@@ -303,7 +305,7 @@ export const WaveformCanvas: React.FC<WaveformCanvasProps> = React.memo(({
     const playheadX = currentTime * zoom - scrollLeft;
     if (playheadX >= -2 && playheadX <= width + 2) {
 
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = cssVar('--text');
       ctx.fillRect(Math.round(playheadX) - 1, 0, 2, height);
 
       ctx.beginPath();
@@ -315,7 +317,7 @@ export const WaveformCanvas: React.FC<WaveformCanvasProps> = React.memo(({
     }
 
     ctx.restore();
-  }, [currentTime, selection, zoom, scrollLeft, width, height, mode]);
+  }, [currentTime, selection, zoom, scrollLeft, width, height, mode, themeTick]);
 
   const autoScrollAnimRef = useRef<number | null>(null);
   const scrollSpeedRef = useRef<number>(0);

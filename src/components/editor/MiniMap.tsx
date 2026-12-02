@@ -1,3 +1,4 @@
+import { cssVar, cssAlpha, useThemeTick } from '../../themeColors';
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { Hand, MousePointer } from 'lucide-react';
 import type { AudioSelection } from '../../types/audio';
@@ -55,6 +56,7 @@ export const MiniMap: React.FC<MiniMapProps> = React.memo(({
       onModeChange(newMode);
     }
   }, [onModeChange]);
+  const themeTick = useThemeTick();
 
   const [dragMode, setDragMode] = useState<MiniDragMode>('none');
   const [hoverCursor, setHoverCursor] = useState<string>('pointer');
@@ -93,7 +95,7 @@ export const MiniMap: React.FC<MiniMapProps> = React.memo(({
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, width, height);
 
-    ctx.fillStyle = '#080a0f';
+    ctx.fillStyle = cssVar('--waveform-bg');
     ctx.fillRect(0, 0, width, height);
 
     const peaks = getDecimatedPeaks(buffer, 8192);
@@ -102,7 +104,7 @@ export const MiniMap: React.FC<MiniMapProps> = React.memo(({
     const totalBuckets = peaks.totalBuckets;
     const midY = height / 2;
 
-    ctx.fillStyle = '#1e3a5f';
+    ctx.fillStyle = cssVar('--text-muted');
     ctx.beginPath();
     for (let x = 0; x < width; x += 3) {
       const bucketIdx = Math.floor((x / width) * totalBuckets);
@@ -115,7 +117,7 @@ export const MiniMap: React.FC<MiniMapProps> = React.memo(({
     ctx.fill();
 
     ctx.restore();
-  }, [buffer, bufferEpoch, duration, width, height]);
+  }, [buffer, bufferEpoch, duration, width, height, themeTick]);
 
   useEffect(() => {
     const canvas = overlayCanvasRef.current;
@@ -146,14 +148,14 @@ export const MiniMap: React.FC<MiniMapProps> = React.memo(({
 
       if (isSelectMode) {
 
-        ctx.fillStyle = 'rgba(139, 92, 246, 0.28)';
+        ctx.fillStyle = cssAlpha('--accent', 0.28);
         ctx.fillRect(selLeft, 0, selWidth, height);
 
-        ctx.fillStyle = '#a855f7';
+        ctx.fillStyle = cssVar('--accent');
         ctx.fillRect(selLeft - 1, 0, 2, height);
         ctx.fillRect(selRight - 1, 0, 2, height);
 
-        ctx.fillStyle = '#a855f7';
+        ctx.fillStyle = cssVar('--accent');
         ctx.beginPath();
         ctx.arc(selLeft, 6, 3.5, 0, Math.PI * 2);
         ctx.arc(selLeft, height - 6, 3.5, 0, Math.PI * 2);
@@ -161,7 +163,7 @@ export const MiniMap: React.FC<MiniMapProps> = React.memo(({
         ctx.arc(selRight, height - 6, 3.5, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = cssVar('--text');
         ctx.beginPath();
         ctx.arc(selLeft, 6, 1.5, 0, Math.PI * 2);
         ctx.arc(selLeft, height - 6, 1.5, 0, Math.PI * 2);
@@ -178,17 +180,17 @@ export const MiniMap: React.FC<MiniMapProps> = React.memo(({
           const textMetrics = ctx.measureText(durText);
           const badgeW = textMetrics.width + 8;
           const badgeX = selLeft + selWidth / 2 - badgeW / 2;
-          ctx.fillStyle = 'rgba(11, 15, 23, 0.8)';
+          ctx.fillStyle = cssAlpha('--bg', 0.8);
           ctx.fillRect(badgeX, 2, badgeW, 12);
-          ctx.fillStyle = '#e9d5ff';
+          ctx.fillStyle = cssVar('--text');
           ctx.fillText(durText, selLeft + selWidth / 2, 3);
         }
       } else {
 
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.fillStyle = cssAlpha('--accent', 0.14);
         ctx.fillRect(selLeft, 0, selWidth, height);
 
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+        ctx.fillStyle = cssAlpha('--accent', 0.45);
         ctx.fillRect(selLeft, 0, 1, height);
         ctx.fillRect(selRight - 1, 0, 1, height);
       }
@@ -200,37 +202,37 @@ export const MiniMap: React.FC<MiniMapProps> = React.memo(({
 
     if (!isSelectMode) {
 
-      ctx.fillStyle = 'rgba(0, 240, 255, 0.16)';
+      ctx.fillStyle = cssAlpha('--accent', 0.16);
       ctx.fillRect(vpLeft, 0, vpWidth, height);
 
-      ctx.strokeStyle = '#00f0ff';
+      ctx.strokeStyle = cssVar('--accent');
       ctx.lineWidth = 1.5;
       ctx.strokeRect(vpLeft + 0.5, 0.5, vpWidth - 1, height - 1);
 
-      ctx.fillStyle = '#00f0ff';
+      ctx.fillStyle = cssVar('--accent');
       ctx.fillRect(vpLeft, 0, 2, height);
       ctx.fillRect(vpRight - 2, 0, 2, height);
 
       if (vpWidth >= 22) {
         const midX = Math.round(vpLeft + vpWidth / 2);
         const midY = height / 2;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+        ctx.fillStyle = cssAlpha('--text', 0.75);
         ctx.fillRect(midX - 3, midY - 4, 1.5, 8);
         ctx.fillRect(midX, midY - 4, 1.5, 8);
         ctx.fillRect(midX + 3, midY - 4, 1.5, 8);
       }
     } else {
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.fillStyle = cssAlpha('--text', 0.05);
       ctx.fillRect(vpLeft, 0, vpWidth, height);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.strokeStyle = cssAlpha('--text', 0.35);
       ctx.lineWidth = 1;
       ctx.strokeRect(vpLeft + 0.5, 0.5, vpWidth - 1, height - 1);
     }
 
     const playheadX = (currentTime / duration) * width;
     if (playheadX >= 0 && playheadX <= width) {
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = cssVar('--text');
       ctx.fillRect(Math.round(playheadX) - 1, 0, 2, height);
 
       ctx.beginPath();
@@ -242,7 +244,7 @@ export const MiniMap: React.FC<MiniMapProps> = React.memo(({
     }
 
     ctx.restore();
-  }, [duration, currentTime, viewportStart, viewportEnd, selection, miniMapMode, width, height]);
+  }, [duration, currentTime, viewportStart, viewportEnd, selection, miniMapMode, width, height, themeTick]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
     if (duration <= 0) return;

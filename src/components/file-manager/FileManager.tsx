@@ -175,24 +175,6 @@ export const FileManager: React.FC<FileManagerProps> = React.memo(({
         onImportClick={() => fileInputRef.current?.click()}
       />
 
-      {onCloseSidebar && (
-        <div className="fm-mobile-footer">
-          <button
-            type="button"
-            className="fm-mobile-close-action"
-            onClick={(e) => {
-              e.stopPropagation();
-              onCloseSidebar();
-            }}
-            onTouchEnd={(e) => {
-              e.stopPropagation();
-              onCloseSidebar();
-            }}
-          >
-            <X size={15} />
-          </button>
-        </div>
-      )}
     </div>
   );
 });

@@ -21,7 +21,7 @@ export const VuMeter: React.FC<VuMeterProps> = ({ peakL, peakR, height = 12 }) =
         <div style={{
           flex: 1,
           height,
-          backgroundColor: '#0b0f17',
+          backgroundColor: 'var(--waveform-bg)',
           borderRadius: 3,
           overflow: 'hidden',
           position: 'relative',
@@ -32,8 +32,8 @@ export const VuMeter: React.FC<VuMeterProps> = ({ peakL, peakR, height = 12 }) =
               width: `${normL}%`,
               height: '100%',
               background: isClippingL
-                ? 'linear-gradient(90deg, #10b981 60%, #f59e0b 85%, #f43f5e 100%)'
-                : 'linear-gradient(90deg, #10b981 70%, #f59e0b 90%)'
+                ? 'linear-gradient(90deg, var(--success) 60%, var(--accent) 85%, var(--danger) 100%)'
+                : 'linear-gradient(90deg, var(--success) 70%, var(--accent) 90%)'
             }}
           />
         </div>
@@ -44,7 +44,7 @@ export const VuMeter: React.FC<VuMeterProps> = ({ peakL, peakR, height = 12 }) =
         <div style={{
           flex: 1,
           height,
-          backgroundColor: '#0b0f17',
+          backgroundColor: 'var(--waveform-bg)',
           borderRadius: 3,
           overflow: 'hidden',
           position: 'relative',
@@ -55,8 +55,8 @@ export const VuMeter: React.FC<VuMeterProps> = ({ peakL, peakR, height = 12 }) =
               width: `${normR}%`,
               height: '100%',
               background: isClippingR
-                ? 'linear-gradient(90deg, #10b981 60%, #f59e0b 85%, #f43f5e 100%)'
-                : 'linear-gradient(90deg, #10b981 70%, #f59e0b 90%)'
+                ? 'linear-gradient(90deg, var(--success) 60%, var(--accent) 85%, var(--danger) 100%)'
+                : 'linear-gradient(90deg, var(--success) 70%, var(--accent) 90%)'
             }}
           />
         </div>
