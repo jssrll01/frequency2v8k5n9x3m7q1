@@ -52,15 +52,12 @@ export class VoiceChangerEngine {
       }
 
       const t = (i - preDelaySamples) / sampleRate;
-
       let decay = Math.exp((-3.5 * t) / duration);
 
       if (isBrightCeramic) {
-
         const flutter = 1.0 + 0.3 * Math.sin(2.0 * Math.PI * 180 * t);
         decay *= flutter;
       } else if (isCathedral) {
-
         const buildUp = Math.min(1.0, t / 0.08);
         decay *= buildUp;
       }
@@ -101,7 +98,6 @@ export class VoiceChangerEngine {
 
     for (let i = 0; i < n; i++) {
       const x = (i * 2) / n - 1;
-
       curve[i] = Math.tanh(x * drive) / Math.tanh(drive);
     }
 
@@ -139,7 +135,6 @@ export class VoiceChangerEngine {
     const right = buf.getChannelData(1);
 
     for (let i = 0; i < length; i++) {
-
       let hiss = (Math.random() * 2 - 1) * 0.015;
 
       if (Math.random() < 0.0008) {
@@ -186,7 +181,7 @@ export class VoiceChangerEngine {
       ringOsc.frequency.value = settings.ringModFreq;
 
       const ringGain = ctx.createGain();
-      ringGain.gain.value = 0;
+      ringGain.gain.value = 0; // modulated by carrier oscillator
 
       ringOsc.connect(ringGain.gain);
 
@@ -207,10 +202,10 @@ export class VoiceChangerEngine {
       try {
         ringOsc.start();
         disposers.push(() => {
-          try { ringOsc.stop(); } catch
-          try { ringOsc.disconnect(); } catch
+          try { ringOsc.stop(); } catch { /* ignore */ }
+          try { ringOsc.disconnect(); } catch { /* ignore */ }
         });
-      } catch
+      } catch { /* ignore */ }
 
       currentWetNode = modSum;
     }
@@ -222,7 +217,7 @@ export class VoiceChangerEngine {
     if (settings.bitDepth < 16) {
       const crusher = ctx.createWaveShaper();
       crusher.curve = this.getBitcrushCurve(settings.bitDepth) as any;
-      crusher.oversample = 'none';
+      crusher.oversample = 'none'; // intentional raw aliasing for genuine lofi
       currentWetNode.connect(crusher);
       currentWetNode = crusher;
     }
@@ -247,14 +242,14 @@ export class VoiceChangerEngine {
 
     if (settings.tapeFlutter > 0.05) {
       const flutterDelay = ctx.createDelay(0.05);
-      flutterDelay.delayTime.value = 0.015;
+      flutterDelay.delayTime.value = 0.015; // 15ms base delay
 
       const flutterOsc = ctx.createOscillator();
       flutterOsc.type = 'sine';
-      flutterOsc.frequency.value = 2.4;
+      flutterOsc.frequency.value = 2.4; // 2.4 Hz motor wobble
 
       const flutterGain = ctx.createGain();
-      flutterGain.gain.value = 0.0015 * settings.tapeFlutter;
+      flutterGain.gain.value = 0.0015 * settings.tapeFlutter; // subtle pitch drift
 
       flutterOsc.connect(flutterGain);
       flutterGain.connect(flutterDelay.delayTime);
@@ -265,10 +260,10 @@ export class VoiceChangerEngine {
       try {
         flutterOsc.start();
         disposers.push(() => {
-          try { flutterOsc.stop(); } catch
-          try { flutterOsc.disconnect(); } catch
+          try { flutterOsc.stop(); } catch { /* ignore */ }
+          try { flutterOsc.disconnect(); } catch { /* ignore */ }
         });
-      } catch
+      } catch { /* ignore */ }
     }
 
     if (settings.vinylCrackle > 0.05) {
@@ -295,10 +290,10 @@ export class VoiceChangerEngine {
       try {
         vinylNode.start();
         disposers.push(() => {
-          try { vinylNode.stop(); } catch
-          try { vinylNode.disconnect(); } catch
+          try { vinylNode.stop(); } catch { /* ignore */ }
+          try { vinylNode.disconnect(); } catch { /* ignore */ }
         });
-      } catch
+      } catch { /* ignore */ }
     }
 
     if (settings.environment !== 'none' && settings.reverbMix > 0.02) {
@@ -337,8 +332,8 @@ export class VoiceChangerEngine {
       haasDelay.delayTime.value = delayMs;
 
       currentWetNode.connect(splitter);
-      splitter.connect(merger, 0, 0);
-      splitter.connect(haasDelay, 1);
+      splitter.connect(merger, 0, 0); // Left direct
+      splitter.connect(haasDelay, 1);  // Right delayed
       haasDelay.connect(merger, 0, 1);
 
       currentWetNode = merger;
@@ -355,7 +350,7 @@ export class VoiceChangerEngine {
       inputNode,
       cleanup: () => {
         disposers.forEach((fn) => {
-          try { fn(); } catch
+          try { fn(); } catch { /* ignore */ }
         });
       }
     };
@@ -368,7 +363,6 @@ export class VoiceChangerEngine {
   ): AudioNode {
     switch (bandpass) {
       case 'telephone': {
-
         const hp = ctx.createBiquadFilter();
         hp.type = 'highpass';
         hp.frequency.value = 350;
@@ -391,7 +385,6 @@ export class VoiceChangerEngine {
       }
 
       case 'walkie-talkie': {
-
         const hp = ctx.createBiquadFilter();
         hp.type = 'highpass';
         hp.frequency.value = 650;
@@ -414,7 +407,6 @@ export class VoiceChangerEngine {
       }
 
       case 'megaphone': {
-
         const hp = ctx.createBiquadFilter();
         hp.type = 'highpass';
         hp.frequency.value = 500;
@@ -437,7 +429,6 @@ export class VoiceChangerEngine {
       }
 
       case 'am-radio': {
-
         const hp = ctx.createBiquadFilter();
         hp.type = 'highpass';
         hp.frequency.value = 220;
@@ -453,7 +444,6 @@ export class VoiceChangerEngine {
       }
 
       case 'underwater': {
-
         const lp1 = ctx.createBiquadFilter();
         lp1.type = 'lowpass';
         lp1.frequency.value = 420;
@@ -475,7 +465,6 @@ export class VoiceChangerEngine {
       }
 
       case 'behind-wall': {
-
         const lp1 = ctx.createBiquadFilter();
         lp1.type = 'lowpass';
         lp1.frequency.value = 550;
@@ -587,19 +576,17 @@ export class VoiceChangerEngine {
     this.previewSource = source;
 
     const analyser = ctx.createAnalyser();
-    analyser.fftSize = 64;
+    analyser.fftSize = 64; // small FFT size for iPad power saving
     this.previewAnalyser = analyser;
 
     const gain = ctx.createGain();
     gain.gain.value = 0.9;
 
     if (isBypassed) {
-
       source.connect(analyser);
       analyser.connect(gain);
       gain.connect(ctx.destination);
     } else {
-
       const dsp = this.buildDspChain(ctx, settings, analyser);
       source.connect(dsp.inputNode);
       analyser.connect(gain);
@@ -625,7 +612,7 @@ export class VoiceChangerEngine {
       try {
         this.previewSource.stop();
         this.previewSource.disconnect();
-      } catch
+      } catch { /* ignore */ }
       this.previewSource = null;
     }
     this.previewPlaying = false;
@@ -636,7 +623,7 @@ export class VoiceChangerEngine {
     if (this.previewCtx && this.previewCtx.state === 'running') {
       try {
         this.previewCtx.suspend();
-      } catch
+      } catch { /* ignore */ }
     }
   }
 
@@ -645,7 +632,7 @@ export class VoiceChangerEngine {
     if (this.previewCtx) {
       try {
         this.previewCtx.close();
-      } catch
+      } catch { /* ignore */ }
       this.previewCtx = null;
     }
     this.previewAnalyser = null;
