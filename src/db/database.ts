@@ -6,7 +6,7 @@ export class FrequencyDatabase extends Dexie {
   audio_files!: Table<AudioFileItem, string>;
 
   constructor() {
-    super('FrequencyDB');
+    super('AudioCraftDB');
 
     this.version(1).stores({
       folders: 'id, parentId, name, createdAt, updatedAt',

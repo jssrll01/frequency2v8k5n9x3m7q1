@@ -124,7 +124,7 @@ export async function importFromZip(zipFile: File | Blob): Promise<{ importedCou
   const zip = await JSZip.loadAsync(zipFile);
   let importedCount = 0;
 
-  const metaFile = zip.file('_frequency_metadata.json');
+  const metaFile = zip.file('_frequency_metadata.json') || zip.file('_audiocraft_metadata.json');
   if (metaFile) {
     const metaText = await metaFile.async('text');
     const metadata = JSON.parse(metaText);
