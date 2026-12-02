@@ -1,12 +1,12 @@
 import Dexie, { type Table } from 'dexie';
 import type { FolderItem, AudioFileItem } from '../types/storage';
 
-export class AudioCraftDatabase extends Dexie {
+export class FrequencyDatabase extends Dexie {
   folders!: Table<FolderItem, string>;
   audio_files!: Table<AudioFileItem, string>;
 
   constructor() {
-    super('AudioCraftDB');
+    super('FrequencyDB');
 
     this.version(1).stores({
       folders: 'id, parentId, name, createdAt, updatedAt',
@@ -15,7 +15,7 @@ export class AudioCraftDatabase extends Dexie {
   }
 }
 
-export const db = new AudioCraftDatabase();
+export const db = new FrequencyDatabase();
 
 export async function initDatabase(): Promise<void> {
   const folderCount = await db.folders.count();

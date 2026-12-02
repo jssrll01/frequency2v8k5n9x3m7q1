@@ -82,6 +82,7 @@ import { SetRangeModal } from './components/modals/SetRangeModal';
 import { PwaInstallModal } from './components/modals/PwaInstallModal';
 import { FontSizeAdjuster } from './components/common/FontSizeAdjuster';
 import { ToastProvider, useToast } from './components/common/Toast';
+import ThemeToggle from './ThemeToggle';
 
 export function AudioStudioApp() {
   const { showToast } = useToast();
@@ -122,7 +123,7 @@ export function AudioStudioApp() {
 
   const [fontScale, setFontScale] = useState<number>(() => {
     try {
-      const saved = localStorage.getItem('audiocraft_ui_font_scale');
+      const saved = localStorage.getItem('frequency_ui_font_scale');
       if (saved) {
         const parsed = parseFloat(saved);
         if (!isNaN(parsed) && parsed >= 0.75 && parsed <= 1.55) {
@@ -138,7 +139,7 @@ export function AudioStudioApp() {
   useEffect(() => {
     document.documentElement.style.setProperty('--ui-font-scale', fontScale.toString());
     try {
-      localStorage.setItem('audiocraft_ui_font_scale', fontScale.toString());
+      localStorage.setItem('frequency_ui_font_scale', fontScale.toString());
     } catch {
 
     }
@@ -1376,7 +1377,7 @@ export function AudioStudioApp() {
   const handleExportZip = useCallback(async () => {
     showToast('Exporting ZIP backup...', 'info');
     const zipBlob = await exportAllToZip();
-    triggerDownload(zipBlob, `audiocraft_backup_${new Date().toISOString().slice(0, 10)}.zip`);
+    triggerDownload(zipBlob, `frequency_backup_${new Date().toISOString().slice(0, 10)}.zip`);
     showToast('ZIP backup exported', 'success');
   }, [showToast]);
 
@@ -1544,7 +1545,7 @@ export function AudioStudioApp() {
               <rect x="39" y="14" width="5" height="36" rx="2" fill="#818cf8" />
               <rect x="48" y="22" width="5" height="20" rx="2" fill="#a78bfa" />
             </svg>
-            <span className="brand-title-text">AudioCraft</span>
+            <span className="brand-title-text">Frequency Studio</span>
           </a>
 
           <span className="brand-badge">PWA</span>
@@ -1630,6 +1631,7 @@ export function AudioStudioApp() {
             <span>Export</span>
           </button>
         </div>
+        <ThemeToggle />
       </header>
 
       <div className="main-content">

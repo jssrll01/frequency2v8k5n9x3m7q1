@@ -522,8 +522,8 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
             <div>
               <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-bright, #f8fafc)' }}>
                 {gpuInfo?.hasWebGPU
-                  ? `⚡ Hardware Acceleration: ${gpuInfo.deviceDescription}`
-                  : `⚙️ Acceleration: ${gpuInfo?.deviceDescription || 'Multi-Threaded Audio DSP'}`}
+                  ? `Hardware Acceleration: ${gpuInfo.deviceDescription}`
+                  : `Acceleration: ${gpuInfo?.deviceDescription || 'Multi-Threaded Audio DSP'}`}
               </div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #94a3b8)' }}>
                 STFT Formant Decomposition & Phase-Exact Residual Cancellation
@@ -685,11 +685,11 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginBottom: '6px' }}>
-              <span style={{ color: '#38bdf8' }}>🎸 100% Backing Music</span>
+              <span style={{ color: '#38bdf8' }}>100% Backing Music</span>
               <span className="mono" style={{ color: 'var(--accent-cyan)' }}>
                 {Math.round((1 - vocalBalance) * 100)}% Music / {Math.round(vocalBalance * 100)}% Vocals
               </span>
-              <span style={{ color: '#2dd4bf' }}>🎤 100% Vocals</span>
+              <span style={{ color: '#2dd4bf' }}>100% Vocals</span>
             </div>
             <input
               type="range"

@@ -109,24 +109,8 @@ export const FileManager: React.FC<FileManagerProps> = React.memo(({
           <Folder size={16} color="var(--accent-cyan)" />
           <span>Library & Files</span>
         </div>
-        {onCloseSidebar && (
-          <button
-            type="button"
-            className="fm-close-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              onCloseSidebar();
-            }}
-            onTouchEnd={(e) => {
-              e.stopPropagation();
-              onCloseSidebar();
-            }}
-            aria-label="Close library sidebar"
-            title="Close Library Sidebar"
-          >
-            <X size={18} />
-          </button>
-        )}
+        {onCloseSidebar && null
+        }
       </div>
 
       <div className="fm-search-bar">
@@ -190,7 +174,6 @@ export const FileManager: React.FC<FileManagerProps> = React.memo(({
             }}
           >
             <X size={15} />
-            <span>Close Library & Return to Editor</span>
           </button>
         </div>
       )}

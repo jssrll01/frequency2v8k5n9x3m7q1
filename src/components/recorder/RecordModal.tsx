@@ -461,7 +461,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
                   gap: 4
                 }}
               >
-                <span>ℹ️ Real-time hardware boost applied during recording & live visualizer.</span>
+                <span>ℹ Real-time hardware boost applied during recording & live visualizer.</span>
               </div>
             )}
           </div>
@@ -616,7 +616,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
               gap: 4
             }}
           >
-            <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>⚡</span>
+            <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}></span>
             <span>In-memory 32-bit Float PCM • Auto-stops at device RAM limit ({describeLoadLimit()})</span>
           </div>
         )}

@@ -552,7 +552,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 ? 'Engine: Multi-Core Web Worker (Off-thread streaming, zero UI freeze)'
                 : 'Engine: High-speed in-browser stream encoder'}
             </span>
-            <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>⚡ High-Speed Offline Export</span>
+            <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>High-Speed Offline Export</span>
           </div>
         </div>
 

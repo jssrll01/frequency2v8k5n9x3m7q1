@@ -143,7 +143,7 @@ export const EmptyStudioState: React.FC<EmptyStudioStateProps> = ({
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>⚡</span>
+          <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}></span>
           <span>In-browser processing • Long takes are chunked on iPad to prevent crashes</span>
         </div>
       </div>
@@ -192,7 +192,6 @@ export const EmptyStudioState: React.FC<EmptyStudioStateProps> = ({
           <div className="empty-library-header">
             <span className="empty-library-title">
               <Sparkles size={13} color="var(--accent-cyan)" />
-              <span>Quick Load from Studio Library:</span>
             </span>
           </div>
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'audiocraft-studio-v3';
+const CACHE_NAME = 'frequency-studio-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

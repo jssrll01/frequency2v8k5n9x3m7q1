@@ -1,5 +1,5 @@
 {
-  "name": "AudioCraft Studio",
+  "name": "Frequency Studio",
   "description": "Studio-grade Web FREQUENCY, on-device GPU Vocal & Stem Separation, Voice Changer, Recorder, and File Manager running client-side with IndexedDB storage, Lo-Fi & spatial acoustic environments, waveform scrubbing, and multi-format conversion.",
   "requestFramePermissions": [
     "microphone"

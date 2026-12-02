@@ -71,15 +71,8 @@ export const SelectionInfo: React.FC<SelectionInfoProps> = React.memo(({
               <span className="mono" style={{ color: 'var(--accent-blue)', fontWeight: 600 }}>{formatTime(selLength)}</span>
             </div>
           </div>
-        ) : (
-          <div
-            style={{ color: 'var(--text-muted)', fontSize: 'var(--font-sm)', cursor: onOpenSetRangeModal ? 'pointer' : 'default' }}
-            onClick={onOpenSetRangeModal}
-            title="Click to set exact audio range"
-          >
-            Drag to select • Click timecodes to edit range
-          </div>
-        )}
+        ) : null
+        }
 
         <button
           type="button"

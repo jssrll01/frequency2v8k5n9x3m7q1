@@ -21,12 +21,9 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Install AudioCraft Studio PWA"
+      title="Install Frequency Studio PWA"
       maxWidth="480px"
       footer={
-        <button className="btn btn-primary" onClick={onClose}>
-          Got it
-        </button>
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16, fontSize: 'var(--font-base)' }}>
@@ -35,7 +32,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({
           <div>
             <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>100% Offline & Native-Speed</div>
             <div style={{ color: 'var(--text-secondary)', fontSize: 'var(--font-md)' }}>
-              Install AudioCraft to your home screen for full-screen touch editing without browser bars.
+              Install Frequency Studio to your home screen for full-screen touch editing without browser bars.
             </div>
           </div>
         </div>
@@ -43,7 +40,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({
         {deferredPrompt ? (
           <div style={{ textAlign: 'center', padding: '12px 0' }}>
             <button className="btn btn-primary btn-lg" onClick={onPromptInstall} style={{ width: '100%' }}>
-              <Download size={18} /> Click to Install AudioCraft App
+              <Download size={18} /> Click to Install Frequency App
             </button>
           </div>
         ) : isIOS ? (
@@ -67,14 +64,11 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({
             <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>How to install on Android & Desktop Chrome:</div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: 'var(--text-secondary)' }}>
               <Monitor size={18} color="var(--accent-cyan)" />
-              <span>Click the <strong>Install</strong> icon in the address bar or select <strong>Install AudioCraft Studio</strong> from the browser menu.</span>
+              <span>Click the <strong>Install</strong> icon in the address bar or select <strong>Install Frequency Studio</strong> from the browser menu.</span>
             </div>
           </div>
         )}
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--accent-emerald)', fontSize: 'var(--font-md)' }}>
-          <CheckCircle size={14} /> Works with touch gestures, pinch-to-zoom, and offline storage.
-        </div>
       </div>
     </Modal>
   );

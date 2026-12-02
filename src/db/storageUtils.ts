@@ -115,7 +115,7 @@ export async function exportAllToZip(): Promise<Blob> {
       numberOfChannels: f.numberOfChannels
     }))
   };
-  zip.file('_audiocraft_metadata.json', JSON.stringify(metadata, null, 2));
+  zip.file('_frequency_metadata.json', JSON.stringify(metadata, null, 2));
 
   return await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
 }
@@ -124,7 +124,7 @@ export async function importFromZip(zipFile: File | Blob): Promise<{ importedCou
   const zip = await JSZip.loadAsync(zipFile);
   let importedCount = 0;
 
-  const metaFile = zip.file('_audiocraft_metadata.json');
+  const metaFile = zip.file('_frequency_metadata.json');
   if (metaFile) {
     const metaText = await metaFile.async('text');
     const metadata = JSON.parse(metaText);

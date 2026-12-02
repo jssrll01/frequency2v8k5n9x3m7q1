@@ -103,7 +103,7 @@ function createOpusHead(channels: number, inputSampleRate: number): Uint8Array {
 }
 
 function createOpusTags(): Uint8Array {
-  const vendor = 'AudioCraft WebCodecs';
+  const vendor = 'Frequency Studio WebCodecs';
   const vendorBytes = new TextEncoder().encode(vendor);
   const size = 8 + 4 + vendorBytes.length + 4;
   const tags = new Uint8Array(size);
