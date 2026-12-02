@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { PlayState, TimeFormat } from '../../types/audio';
 import { SpeedControl } from './SpeedControl';
+import { HELP } from '../../helpers';
 
 export interface TransportBarProps {
   playState: PlayState;
@@ -128,7 +129,7 @@ export const TransportBar: React.FC<TransportBarProps> = React.memo(({
           <button
             className="btn btn-secondary btn-icon"
             onClick={onStop}
-            title="Stop Playback"
+            title={HELP.stop}
           >
             <Square size={16} />
           </button>
@@ -137,7 +138,7 @@ export const TransportBar: React.FC<TransportBarProps> = React.memo(({
             <button
               className="btn play-btn-large"
               onClick={onPause}
-              title="Pause (Space)"
+              title={HELP.pause + ' (Space)'}
             >
               <Pause size={22} />
             </button>
@@ -145,7 +146,7 @@ export const TransportBar: React.FC<TransportBarProps> = React.memo(({
             <button
               className="btn play-btn-large"
               onClick={onPlay}
-              title="Play (Space)"
+              title={HELP.play + ' (Space)'}
             >
               <Play size={22} style={{ marginLeft: 2 }} />
             </button>
@@ -154,7 +155,7 @@ export const TransportBar: React.FC<TransportBarProps> = React.memo(({
           <button
             className="btn rec-btn-large"
             onClick={onOpenRecord}
-            title="Record Audio from Microphone"
+            title={HELP.record}
           >
             <Mic size={20} />
           </button>
@@ -175,13 +176,13 @@ export const TransportBar: React.FC<TransportBarProps> = React.memo(({
           )}
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            <button className="btn btn-ghost btn-icon-sm" onClick={onZoomOut} title="Zoom Out">
+            <button className="btn btn-ghost btn-icon-sm" onClick={onZoomOut} title={HELP.zoomout}>
               <ZoomOut size={15} />
             </button>
             <button className="btn btn-ghost btn-icon-sm" onClick={onZoomFit} title="Fit Entire Audio to Screen">
               <Maximize2 size={14} />
             </button>
-            <button className="btn btn-ghost btn-icon-sm" onClick={onZoomIn} title="Zoom In">
+            <button className="btn btn-ghost btn-icon-sm" onClick={onZoomIn} title={HELP.zoomin}>
               <ZoomIn size={15} />
             </button>
           </div>
@@ -190,7 +191,7 @@ export const TransportBar: React.FC<TransportBarProps> = React.memo(({
             <button
               className="btn btn-ghost btn-icon-sm"
               onClick={() => onVolumeChange(volume > 0 ? 0 : 1)}
-              title="Mute / Unmute"
+              title={HELP.mute}
             >
               {volume === 0 ? <VolumeX size={15} /> : <Volume2 size={15} />}
             </button>
@@ -235,19 +236,19 @@ export const TransportBar: React.FC<TransportBarProps> = React.memo(({
               />
             )}
 
-            <button className="btn btn-ghost btn-icon-sm" onClick={onZoomOut} title="Zoom Out">
+            <button className="btn btn-ghost btn-icon-sm" onClick={onZoomOut} title={HELP.zoomout}>
               <ZoomOut size={14} />
             </button>
             <button className="btn btn-ghost btn-icon-sm" onClick={onZoomFit} title="Fit Entire Audio">
               <Maximize2 size={13} />
             </button>
-            <button className="btn btn-ghost btn-icon-sm" onClick={onZoomIn} title="Zoom In">
+            <button className="btn btn-ghost btn-icon-sm" onClick={onZoomIn} title={HELP.zoomin}>
               <ZoomIn size={14} />
             </button>
             <button
               className="btn btn-ghost btn-icon-sm"
               onClick={() => onVolumeChange(volume > 0 ? 0 : 1)}
-              title="Mute / Unmute"
+              title={HELP.mute}
             >
               {volume === 0 ? <VolumeX size={14} /> : <Volume2 size={14} />}
             </button>
@@ -276,7 +277,7 @@ export const TransportBar: React.FC<TransportBarProps> = React.memo(({
           <button
             className="btn btn-secondary btn-icon"
             onClick={onStop}
-            title="Stop"
+            title={HELP.stop}
           >
             <Square size={16} />
           </button>
@@ -285,7 +286,7 @@ export const TransportBar: React.FC<TransportBarProps> = React.memo(({
             <button
               className="btn play-btn-large"
               onClick={onPause}
-              title="Pause"
+              title={HELP.pause}
             >
               <Pause size={20} />
             </button>
@@ -293,7 +294,7 @@ export const TransportBar: React.FC<TransportBarProps> = React.memo(({
             <button
               className="btn play-btn-large"
               onClick={onPlay}
-              title="Play"
+              title={HELP.play}
             >
               <Play size={20} style={{ marginLeft: 2 }} />
             </button>
@@ -302,7 +303,7 @@ export const TransportBar: React.FC<TransportBarProps> = React.memo(({
           <button
             className="btn rec-btn-large"
             onClick={onOpenRecord}
-            title="Record"
+            title={HELP.record}
           >
             <Mic size={18} />
           </button>

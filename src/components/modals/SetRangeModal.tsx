@@ -227,7 +227,7 @@ export const SetRangeModal: React.FC<SetRangeModalProps> = ({
           <div
             style={{
               padding: '8px 12px',
-              backgroundColor: 'rgba(239, 68, 68, 0.15)',
+              backgroundColor: 'color-mix(in srgb, var(--danger) 15%, transparent)',
               border: '1px solid var(--accent-red)',
               borderRadius: 'var(--radius-sm)',
               color: 'var(--accent-red)',

@@ -198,7 +198,7 @@ export const ToolPalette: React.FC<ToolPaletteProps> = React.memo(({
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       padding: '6px 12px',
-                      background: item.isCurrent ? 'var(--accent-primary-subtle, rgba(2, 132, 199, 0.15))' : 'transparent',
+                      background: item.isCurrent ? 'color-mix(in srgb, var(--accent) 15%, transparent)' : 'transparent',
                       border: 'none',
                       color: item.isCurrent ? 'var(--accent)' : 'var(--text-main)',
                       fontWeight: item.isCurrent ? 600 : 400,

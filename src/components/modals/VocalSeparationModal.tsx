@@ -520,12 +520,12 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
               {gpuInfo?.hasWebGPU ? <Zap size={18} /> : <Cpu size={18} />}
             </div>
             <div>
-              <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-bright, #f8fafc)' }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text)' }}>
                 {gpuInfo?.hasWebGPU
                   ? `Hardware Acceleration: ${gpuInfo.deviceDescription}`
                   : `Acceleration: ${gpuInfo?.deviceDescription || 'Multi-Threaded Audio DSP'}`}
               </div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #94a3b8)' }}>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                 STFT Formant Decomposition & Phase-Exact Residual Cancellation
               </div>
             </div>
@@ -577,14 +577,14 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
                 textAlign: 'center',
                 padding: '12px 10px',
                 borderRadius: 'var(--radius-md, 8px)',
-                backgroundColor: mode === 'vocals-only' ? 'color-mix(in srgb, var(--accent) 15%, transparent)' : 'var(--bg-card, #18181b)',
-                border: `1px solid ${mode === 'vocals-only' ? 'var(--accent-cyan, #06b6d4)' : 'var(--border-subtle, #27272a)'}`,
+                backgroundColor: mode === 'vocals-only' ? 'color-mix(in srgb, var(--accent) 15%, transparent)' : 'var(--surface)',
+                border: `1px solid ${mode === 'vocals-only' ? 'var(--accent)' : 'var(--border)'}`,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease'
               }}
             >
               <Mic size={20} color={mode === 'vocals-only' ? 'var(--accent)' : 'var(--text-muted)'} style={{ marginBottom: 6 }} />
-              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: mode === 'vocals-only' ? '#f8fafc' : 'var(--text-muted)' }}>
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: mode === 'vocals-only' ? 'var(--text)' : 'var(--text-muted)' }}>
                 Vocals Only
               </div>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 2 }}>
@@ -606,14 +606,14 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
                 textAlign: 'center',
                 padding: '12px 10px',
                 borderRadius: 'var(--radius-md, 8px)',
-                backgroundColor: mode === 'music-only' ? 'rgba(56, 189, 248, 0.15)' : 'var(--bg-card, #18181b)',
-                border: `1px solid ${mode === 'music-only' ? 'var(--accent-blue, var(--accent))' : 'var(--border-subtle, #27272a)'}`,
+                backgroundColor: mode === 'music-only' ? 'color-mix(in srgb, var(--accent) 15%, transparent)' : 'var(--surface)',
+                border: `1px solid ${mode === 'music-only' ? 'var(--accent)' : 'var(--border)'}`,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease'
               }}
             >
               <Music size={20} color={mode === 'music-only' ? 'var(--accent)' : 'var(--text-muted)'} style={{ marginBottom: 6 }} />
-              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: mode === 'music-only' ? '#f8fafc' : 'var(--text-muted)' }}>
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: mode === 'music-only' ? 'var(--text)' : 'var(--text-muted)' }}>
                 Music Only
               </div>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 2 }}>
@@ -632,14 +632,14 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
                 textAlign: 'center',
                 padding: '12px 10px',
                 borderRadius: 'var(--radius-md, 8px)',
-                backgroundColor: mode === 'custom-balance' ? 'rgba(168, 85, 247, 0.15)' : 'var(--bg-card, #18181b)',
-                border: `1px solid ${mode === 'custom-balance' ? 'var(--accent)' : 'var(--border-subtle, #27272a)'}`,
+                backgroundColor: mode === 'custom-balance' ? 'color-mix(in srgb, var(--accent) 15%, transparent)' : 'var(--surface)',
+                border: `1px solid ${mode === 'custom-balance' ? 'var(--accent)' : 'var(--border)'}`,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease'
               }}
             >
-              <Sliders size={20} color={mode === 'custom-balance' ? '#c084fc' : 'var(--text-muted)'} style={{ marginBottom: 6 }} />
-              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: mode === 'custom-balance' ? '#f8fafc' : 'var(--text-muted)' }}>
+              <Sliders size={20} color={mode === 'custom-balance' ? 'var(--accent)' : 'var(--text-muted)'} style={{ marginBottom: 6 }} />
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: mode === 'custom-balance' ? 'var(--text)' : 'var(--text-muted)' }}>
                 Custom Blend
               </div>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 2 }}>
@@ -658,14 +658,14 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
                 textAlign: 'center',
                 padding: '12px 10px',
                 borderRadius: 'var(--radius-md, 8px)',
-                backgroundColor: mode === 'both-stems' ? 'rgba(234, 179, 8, 0.15)' : 'var(--bg-card, #18181b)',
-                border: `1px solid ${mode === 'both-stems' ? '#eab308' : 'var(--border-subtle, #27272a)'}`,
+                backgroundColor: mode === 'both-stems' ? 'color-mix(in srgb, var(--accent) 15%, transparent)' : 'var(--surface)',
+                border: `1px solid ${mode === 'both-stems' ? 'var(--accent)' : 'var(--border)'}`,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease'
               }}
             >
-              <Layers size={20} color={mode === 'both-stems' ? '#facc15' : 'var(--text-muted)'} style={{ marginBottom: 6 }} />
-              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: mode === 'both-stems' ? '#f8fafc' : 'var(--text-muted)' }}>
+              <Layers size={20} color={mode === 'both-stems' ? 'var(--accent)' : 'var(--text-muted)'} style={{ marginBottom: 6 }} />
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: mode === 'both-stems' ? 'var(--text)' : 'var(--text-muted)' }}>
                 Extract Both
               </div>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 2 }}>
@@ -679,8 +679,8 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
           <div
             style={{
               padding: '12px 14px',
-              backgroundColor: 'var(--bg-card, #18181b)',
-              border: '1px solid var(--border-subtle, #27272a)',
+              backgroundColor: 'var(--surface)',
+              border: '1px solid var(--border)',
               borderRadius: 'var(--radius-md, 8px)'
             }}
           >
@@ -708,10 +708,10 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
             gap: '12px',
-            backgroundColor: 'var(--bg-card, #18181b)',
+            backgroundColor: 'var(--surface)',
             padding: '14px',
             borderRadius: 'var(--radius-md, 8px)',
-            border: '1px solid var(--border-subtle, #27272a)'
+            border: '1px solid var(--border)'
           }}
         >
 
@@ -726,10 +726,10 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
               style={{
                 width: '100%',
                 padding: '8px 10px',
-                backgroundColor: 'var(--bg-main, #09090b)',
-                border: '1px solid var(--border-subtle, #27272a)',
+                backgroundColor: 'var(--bg)',
+                border: '1px solid var(--border)',
                 borderRadius: '6px',
-                color: 'var(--text-bright, #f8fafc)',
+                color: 'var(--text)',
                 fontSize: '0.82rem'
               }}
             >
@@ -803,14 +803,14 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
               alignItems: 'center',
               justifyContent: 'space-between',
               paddingTop: '6px',
-              borderTop: '1px solid var(--border-subtle, #27272a)'
+              borderTop: '1px solid var(--border)'
             }}
           >
             <label
               htmlFor="preserve-ambience"
               style={{
                 fontSize: '0.78rem',
-                color: 'var(--text-muted, #94a3b8)',
+                color: 'var(--text-muted)',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -822,7 +822,7 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
                 type="checkbox"
                 checked={preserveStereoAmbience}
                 onChange={(e) => setPreserveStereoAmbience(e.target.checked)}
-                style={{ accentColor: 'var(--accent-cyan, #06b6d4)', cursor: 'pointer' }}
+                style={{ accentColor: 'var(--accent)', cursor: 'pointer' }}
               />
               <span>Preserve Stereo Room & Reverb Ambience in Instrumental Stem</span>
             </label>
@@ -835,8 +835,8 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '10px 14px',
-            backgroundColor: 'rgba(2, 6, 23, 0.8)',
-            border: '1px solid rgba(56, 189, 248, 0.25)',
+            backgroundColor: 'var(--surface)',
+            border: '1px solid var(--border)',
             borderRadius: 'var(--radius-md, 8px)',
             gap: '12px'
           }}
@@ -849,7 +849,7 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
               disabled={isPreviewLoading}
               title={isPlaying ? 'Pause Audition' : 'Play Audition Preview Loop'}
               style={{
-                background: isPlaying ? 'var(--accent-rose, #f43f5e)' : 'linear-gradient(135deg, var(--accent), var(--accent))',
+                background: isPlaying ? 'var(--danger)' : 'linear-gradient(135deg, var(--accent), var(--accent))',
                 width: 34,
                 height: 34,
                 borderRadius: '50%'
@@ -859,7 +859,7 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
             </button>
 
             <div>
-              <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span>
                   {isPreviewLoading
                     ? 'Generating Audition…'
@@ -875,7 +875,7 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
                   </span>
                 )}
               </div>
-              <div style={{ fontSize: '0.7rem', color: isBypassed ? '#f59e0b' : 'var(--accent)' }}>
+              <div style={{ fontSize: '0.7rem', color: isBypassed ? 'var(--text-muted)' : 'var(--accent)' }}>
                 {isBypassed ? 'Listening to: ORIGINAL (Bypassed)' : `Listening to: ${mode === 'vocals-only' ? 'ISOLATED VOCALS' : mode === 'music-only' ? 'INSTRUMENTAL MUSIC' : 'CUSTOM STEM BLEND'}`}
               </div>
             </div>
@@ -907,7 +907,7 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
           <div
             style={{
               padding: '12px 14px',
-              backgroundColor: 'rgba(15, 23, 42, 0.95)',
+              backgroundColor: 'var(--surface-2)',
               border: '1px solid var(--accent-cyan)',
               borderRadius: 'var(--radius-md, 8px)',
               display: 'flex',
@@ -919,7 +919,7 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
               <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>
                 {progressInfo.statusText}
               </span>
-              <span className="mono" style={{ color: '#f8fafc' }}>
+              <span className="mono" style={{ color: 'var(--text)' }}>
                 {progressInfo.progress}%
               </span>
             </div>
@@ -927,7 +927,7 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
               style={{
                 width: '100%',
                 height: 6,
-                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                backgroundColor: 'var(--border)',
                 borderRadius: 3,
                 overflow: 'hidden'
               }}
@@ -936,7 +936,7 @@ export const VocalSeparationModal: React.FC<VocalSeparationModalProps> = ({
                 style={{
                   width: `${progressInfo.progress}%`,
                   height: '100%',
-                  backgroundColor: 'var(--accent-cyan, #06b6d4)',
+                  backgroundColor: 'var(--accent)',
                   transition: 'width 0.15s ease'
                 }}
               />

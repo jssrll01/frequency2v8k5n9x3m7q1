@@ -439,7 +439,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                     position: 'relative',
                     textAlign: 'center',
                     borderColor: isSelected ? 'var(--accent-cyan)' : undefined,
-                    boxShadow: isSelected ? '0 0 8px rgba(0, 240, 255, 0.25)' : undefined
+                    boxShadow: isSelected ? '0 0 8px color-mix(in srgb, var(--accent) 25%, transparent)' : undefined
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
@@ -451,7 +451,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                   <span
                     style={{
                       fontSize: 'calc(9px * var(--ui-font-scale, 1))',
-                      color: isSelected ? '#ffffff' : 'var(--text-muted)',
+                      color: isSelected ? 'var(--text)' : 'var(--text-muted)',
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
@@ -468,7 +468,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                         right: 3,
                         fontSize: '7px',
                         fontWeight: 700,
-                        color: isSelected ? '#67e8f9' : '#10b981',
+                        color: isSelected ? 'var(--accent)' : 'var(--success)',
                         letterSpacing: '0.3px',
                         textTransform: 'uppercase'
                       }}
@@ -506,8 +506,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                   fontWeight: 700,
                   padding: '2px 6px',
                   borderRadius: 4,
-                  background: 'rgba(16, 185, 129, 0.2)',
-                  color: '#10b981',
+                  background: 'color-mix(in srgb, var(--success) 20%, transparent)',
+                  color: 'var(--success)',
                   textTransform: 'uppercase',
                   flexShrink: 0
                 }}
@@ -521,8 +521,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                   fontWeight: 700,
                   padding: '2px 6px',
                   borderRadius: 4,
-                  background: 'rgba(56, 189, 248, 0.15)',
-                  color: '#38bdf8',
+                  background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
+                  color: 'var(--accent)',
                   textTransform: 'uppercase',
                   flexShrink: 0
                 }}
@@ -786,7 +786,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 style={{
                   width: `${Math.round(progress * 100)}%`,
                   height: '100%',
-                  background: 'linear-gradient(90deg, #38bdf8, #00f0ff)',
+                  background: 'var(--accent)',
                   transition: 'width 0.1s linear'
                 }}
               />

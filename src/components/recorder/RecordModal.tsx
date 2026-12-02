@@ -342,7 +342,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
                 fontSize: 'var(--font-xs)',
                 padding: '2px 6px',
                 height: 22,
-                backgroundColor: visMode === 'oscilloscope' ? 'var(--accent-cyan-dim)' : 'rgba(0,0,0,0.4)',
+                backgroundColor: visMode === 'oscilloscope' ? 'var(--accent-cyan-dim)' : 'var(--surface-2)',
                 color: visMode === 'oscilloscope' ? 'var(--accent-cyan)' : 'var(--text-muted)'
               }}
               onClick={() => setVisMode('oscilloscope')}
@@ -355,7 +355,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
                 fontSize: 'var(--font-xs)',
                 padding: '2px 6px',
                 height: 22,
-                backgroundColor: visMode === 'frequency' ? 'var(--accent-cyan-dim)' : 'rgba(0,0,0,0.4)',
+                backgroundColor: visMode === 'frequency' ? 'var(--accent-cyan-dim)' : 'var(--surface-2)',
                 color: visMode === 'frequency' ? 'var(--accent-cyan)' : 'var(--text-muted)'
               }}
               onClick={() => setVisMode('frequency')}
@@ -391,12 +391,12 @@ export const RecordModal: React.FC<RecordModalProps> = ({
                   <span
                     style={{
                       fontSize: 'calc(10px * var(--ui-font-scale, 1))',
-                      backgroundColor: 'rgba(56, 189, 248, 0.15)',
+                      backgroundColor: 'color-mix(in srgb, var(--accent) 15%, transparent)',
                       color: 'var(--accent-cyan)',
                       padding: '1px 5px',
                       borderRadius: 'var(--radius-sm)',
                       fontWeight: 600,
-                      border: '1px solid rgba(56, 189, 248, 0.3)'
+                      border: '1px solid var(--border)'
                     }}
                     title="iOS microphones record quietly in browsers; live gain boost compensates for this"
                   >
@@ -479,7 +479,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
               display: 'flex',
               flexDirection: 'column',
               gap: 8,
-              boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
+              boxShadow: 'var(--shadow)'
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

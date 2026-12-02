@@ -143,12 +143,12 @@ export const FadeModal: React.FC<FadeModalProps> = ({
     const pathData = `M ${points.join(' L ')}`;
     const areaData = `${pathData} L ${padding + plotW},${padding + plotH} L ${padding},${padding + plotH} Z`;
 
-    const accentColor = fadeType === 'in' ? 'var(--accent-emerald, #10b981)' : 'var(--accent-amber, #f59e0b)';
+    const accentColor = fadeType === 'in' ? 'var(--success)' : 'var(--accent)';
     const gradientId = `fadeGrad_${fadeType}_${curve}`;
 
     return (
       <div style={{
-        background: 'radial-gradient(ellipse at top, #111827 0%, #090d16 100%)',
+        background: 'var(--surface)',
         border: '1px solid var(--border-medium)',
         borderRadius: 'var(--radius-md)',
         padding: '10px 12px',
@@ -245,7 +245,7 @@ export const FadeModal: React.FC<FadeModalProps> = ({
             <button
               type="button"
               className={`btn ${fadeType === 'in' ? 'btn-primary' : 'btn-secondary'}`}
-              style={fadeType === 'in' ? { background: 'linear-gradient(135deg, #059669, #10b981)' } : {}}
+              style={fadeType === 'in' ? { background: 'var(--success)' } : {}}
               onClick={() => handleTypeChange('in')}
             >
               <TrendingUp size={16} /> Fade In (Volume Up)
@@ -253,7 +253,7 @@ export const FadeModal: React.FC<FadeModalProps> = ({
             <button
               type="button"
               className={`btn ${fadeType === 'out' ? 'btn-primary' : 'btn-secondary'}`}
-              style={fadeType === 'out' ? { background: 'linear-gradient(135deg, #d97706, #f59e0b)' } : {}}
+              style={fadeType === 'out' ? { background: 'var(--accent)' } : {}}
               onClick={() => handleTypeChange('out')}
             >
               <TrendingDown size={16} /> Fade Out (Volume Down)

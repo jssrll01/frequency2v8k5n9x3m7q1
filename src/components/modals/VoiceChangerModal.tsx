@@ -534,15 +534,15 @@ export const VoiceChangerModal: React.FC<VoiceChangerModalProps> = ({
               alignItems: 'center',
               justifyContent: 'space-between',
               padding: '7px 12px',
-              backgroundColor: 'rgba(56, 189, 248, 0.08)',
-              border: '1px solid rgba(56, 189, 248, 0.25)',
+              backgroundColor: 'color-mix(in srgb, var(--accent) 8%, transparent)',
+              border: '1px solid var(--border)',
               borderRadius: 'var(--radius-sm)',
               fontSize: 'calc(11.5px * var(--ui-font-scale, 1))',
               color: 'var(--text-primary)'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 7, overflow: 'hidden' }}>
-              <Zap size={13} color="var(--accent-cyan, #06b6d4)" style={{ flexShrink: 0 }} />
+              <Zap size={13} color="var(--accent)" style={{ flexShrink: 0 }} />
               <span style={{ textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
                 Active in buffer: <strong>{undoActionName || 'Original Track'}</strong>
               </span>
@@ -556,7 +556,7 @@ export const VoiceChangerModal: React.FC<VoiceChangerModalProps> = ({
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"
-                style={{ height: 24, padding: '0 8px', fontSize: 'calc(11px * var(--ui-font-scale, 1))', color: 'var(--accent-cyan, #06b6d4)' }}
+                style={{ height: 24, padding: '0 8px', fontSize: 'calc(11px * var(--ui-font-scale, 1))', color: 'var(--accent)' }}
                 onClick={() => {
                   VoiceChangerEngine.stopPreview();
                   setIsPlaying(false);
@@ -570,7 +570,7 @@ export const VoiceChangerModal: React.FC<VoiceChangerModalProps> = ({
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"
-                style={{ height: 24, padding: '0 8px', fontSize: 'calc(11px * var(--ui-font-scale, 1))', color: 'var(--accent-cyan, #06b6d4)' }}
+                style={{ height: 24, padding: '0 8px', fontSize: 'calc(11px * var(--ui-font-scale, 1))', color: 'var(--accent)' }}
                 onClick={() => {
                   VoiceChangerEngine.stopPreview();
                   setIsPlaying(false);
