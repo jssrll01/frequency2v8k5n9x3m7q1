@@ -1,5 +1,5 @@
 import React from 'react';
-import { Smartphone, Download, Share2, PlusSquare, Monitor, CheckCircle } from 'lucide-react';
+import { Smartphone, Download, Share2, PlusSquare, Monitor } from 'lucide-react';
 import { Modal } from '../common/Modal';
 
 export interface PwaInstallModalProps {
@@ -21,10 +21,8 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Install Frequency Studio PWA"
+      title="Frequency Studio"
       maxWidth="480px"
-      footer={
-      }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16, fontSize: 'var(--font-base)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 12, background: 'var(--bg-surface)', borderRadius: 'var(--radius-md)' }}>

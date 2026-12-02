@@ -2,9 +2,18 @@
 
 export const SUPPORTED_AUDIO_EXTENSIONS = [
 
+  '.wav',
+  '.wave',
+  '.mp3',
+  '.aac',
+  '.m4a',
   '.mp4',
+  '.flac',
+  '.ogg',
   '.oga',
+  '.opus',
   '.webm',
+  '.weba',
 
   '.aiff',
   '.aif',

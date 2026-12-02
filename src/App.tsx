@@ -1537,13 +1537,12 @@ export function AudioStudioApp() {
           </button>
 
           <a href="#" className="brand-logo" onClick={(e) => e.preventDefault()}>
-            <svg viewBox="0 0 64 64">
-              <rect width="64" height="64" rx="14" fill="#161e2e" />
-              <rect x="12" y="24" width="5" height="16" rx="2" fill="#00f0ff" />
-              <rect x="21" y="16" width="5" height="32" rx="2" fill="#38bdf8" />
-              <rect x="30" y="8" width="5" height="48" rx="2" fill="#60a5fa" />
-              <rect x="39" y="14" width="5" height="36" rx="2" fill="#818cf8" />
-              <rect x="48" y="22" width="5" height="20" rx="2" fill="#a78bfa" />
+            <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" style={{ color: 'var(--accent)' }}>
+              <rect x="10" y="24" width="6" height="16" rx="3" />
+              <rect x="20" y="16" width="6" height="32" rx="3" />
+              <rect x="30" y="8" width="6" height="48" rx="3" />
+              <rect x="40" y="14" width="6" height="36" rx="3" />
+              <rect x="50" y="22" width="6" height="20" rx="3" />
             </svg>
             <span className="brand-title-text">Frequency Studio</span>
           </a>

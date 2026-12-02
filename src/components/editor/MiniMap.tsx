@@ -459,6 +459,18 @@ export const MiniMap: React.FC<MiniMapProps> = React.memo(({
       <div className="minimap-mode-dock">
         <button
           type="button"
+          className={`minimap-mode-btn nav-btn ${miniMapMode === 'viewport' ? 'active' : ''}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleSetMode('viewport');
+          }}
+          title="Pan or jump along the timeline"
+        >
+          <Hand size={11} />
+          <span>Nav</span>
+        </button>
+        <button
+          type="button"
           className={`minimap-mode-btn select-btn ${miniMapMode === 'select' ? 'active' : ''}`}
           onClick={(e) => {
             e.stopPropagation();
